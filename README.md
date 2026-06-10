@@ -1,73 +1,145 @@
-# React + TypeScript + Vite
+# Website for Everyone
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**让每个网站都能被所有人访问** — 一个帮助开发者、设计师和内容创作者理解和实施网站无障碍访问的开放平台。
 
-Currently, two official plugins are available:
+## 产品定义
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### 核心价值主张
 
-## React Compiler
+Website for Everyone 致力于消除数字世界的障碍。我们相信：
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **可访问性不是可选项** — 它是基本人权，也是良好设计的基础
+- **每个人都能受益** — 无障碍设计让所有用户体验更好
+- **知识应该开放** — 我们提供免费、易懂的可访问性指南和工具
 
-## Expanding the ESLint configuration
+### 目标用户群体
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+| 用户群体 | 需求 | 我们提供的价值 |
+|---------|------|---------------|
+| **独立开发者** | 快速了解 WCAG 合规要求 | 简明的检查清单和代码示例 |
+| **UI/UX 设计师** | 设计无障碍友好的界面 | 设计指南和对比度检查工具 |
+| **内容创作者** | 创建可访问的数字内容 | 图片 Alt 文案指南、标题层级建议 |
+| **产品经理** | 推动团队重视可访问性 | 业务价值论据、成本效益分析 |
+| **残障用户** | 找到更友好的网站 | 示例站点推荐、可访问性评估 |
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### 核心差异化
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+1. **中文优先** — 国内少数系统性关注可访问性的中文资源
+2. **实战导向** — 不只是理论，而是可直接使用的代码和工具
+3. **渐进式学习** — 从 5 分钟速查到深度指南，满足不同需求
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 技术栈
+
+| 层级 | 技术 | 选择理由 |
+|-----|------|---------|
+| 框架 | React 19 + TypeScript | 类型安全，组件化开发 |
+| 构建 | Vite | 快速 HMR，现代构建 |
+| 样式 | Tailwind CSS | 原子化 CSS，快速原型 |
+| 无障碍 | 内置 ARIA 支持 | 语义化 HTML 优先 |
+
+## MVP 功能列表
+
+### Phase 1 — 核心页面 (当前)
+
+- [x] 首页 — 项目介绍和价值主张
+- [ ] 基础指南 — WCAG 2.1 核心原则
+- [ ] 检查清单 — 快速自查工具
+- [ ] 工具箱 — 对比度检查器等实用工具
+- [ ] 资源库 — 推荐阅读和外部链接
+
+### Phase 2 — 交互功能
+
+- [ ] 在线对比度检查器
+- [ ] 页面结构模拟器
+- [ ] 键盘导航演示
+- [ ] 屏幕阅读器测试指南
+
+### Phase 3 — 社区
+
+- [ ] 案例展示
+- [ ] 用户投稿
+- [ ] 社区论坛
+
+## 开发指南
+
+### 环境要求
+
+- Node.js 18+
+- pnpm / npm / yarn
+
+### 快速开始
+
+```bash
+# 安装依赖
+pnpm install
+
+# 启动开发服务器
+pnpm dev
+
+# 构建生产版本
+pnpm build
+
+# 预览生产版本
+pnpm preview
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 项目结构
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
+website-for-everyone/
+├── src/
+│   ├── components/     # 可复用组件
+│   │   ├── layout/     # 布局组件
+│   │   └── ui/         # UI 组件
+│   ├── pages/          # 页面组件
+│   ├── hooks/          # 自定义 Hooks
+│   ├── utils/          # 工具函数
+│   ├── styles/         # 全局样式
+│   └── types/          # TypeScript 类型定义
+├── public/             # 静态资源
+└── docs/               # 项目文档
+```
+
+### 无障碍开发规范
+
+本项目自身也必须遵循无障碍最佳实践：
+
+1. **语义化 HTML** — 使用正确的标签 (`<nav>`, `<main>`, `<article>` 等)
+2. **键盘可访问** — 所有交互元素可通过键盘操作
+3. **ARIA 标签** — 必要时添加 `aria-label` 和 `aria-describedby`
+4. **颜色对比度** — 文本对比度至少 4.5:1 (WCAG AA)
+5. **焦点指示** — 明显的 focus 样式
+6. **替代文本** — 所有图片提供有意义的 alt 文本
+
+## 部署
+
+### Vercel (推荐)
+
+```bash
+# 安装 Vercel CLI
+pnpm i -g vercel
+
+# 部署
+vercel
+```
+
+### 静态部署
+
+```bash
+# 构建
+pnpm build
+
+# dist/ 目录可部署到任何静态托管
+```
+
+## 贡献
+
+欢迎贡献！请查看 [CONTRIBUTING.md](./CONTRIBUTING.md) 了解详情。
+
+## 许可证
+
+MIT License — 自由使用，但请保留署名。
+
+---
+
+**"The power of the Web is in its universality. Access by everyone regardless of disability is an essential aspect."** — Tim Berners-Lee
